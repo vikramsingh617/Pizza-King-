@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pizza King — Menu</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:#14100c;color:#f5ead9;padding-bottom:110px}
+header{padding:28px 18px 14px;text-align:center;background:radial-gradient(600px 220px at 50% -40px,#5a3410,#14100c)}
+h1{font-size:38px;letter-spacing:1px;color:#f2b544}
+.tag{color:#cbb99a;margin-top:6px;font-size:14px}
+.meta{margin-top:10px;font-size:13px;color:#e8dcc4}
+.tablebadge{display:inline-block;margin-top:12px;background:#f2b544;color:#1c1206;font-weight:700;padding:6px 16px;border-radius:999px}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px}
+.controls{position:sticky;top:0;background:#14100c;padding:12px 0;z-index:5}
+input[type=search]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #4a3a24;background:#211a12;color:#f5ead9;font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chip{white-space:nowrap;padding:7px 14px;border-radius:999px;border:1px solid #6b532f;color:#e8dcc4;background:#211a12;cursor:pointer;font-size:13px}
+.chip.on{background:#f2b544;color:#1c1206;font-weight:700;border-color:#f2b544}
+h2{margin:22px 0 10px;color:#f2b544;font-size:20px}
+.card{display:flex;justify-content:space-between;gap:12px;background:#211a12;border:1px solid #3a2d1b;border-radius:14px;padding:14px;margin-bottom:10px}
+.name{font-weight:700;font-size:16px}
+.desc{color:#b7a586;font-size:13px;margin-top:3px}
+.dot{display:inline-block;width:11px;height:11px;border:2px solid;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.veg{border-color:#2ea84f}.veg:after{content:"";display:block;width:5px;height:5px;background:#2ea84f;border-radius:50%;margin:1px}
+.nonveg{border-color:#c0392b}.nonveg:after{content:"";display:block;width:5px;height:5px;background:#c0392b;border-radius:50%;margin:1px}
+.price{color:#f2b544;font-weight:700;margin-top:6px}
+.add{background:#f2b544;color:#1c1206;border:0;font-weight:800;padding:9px 18px;border-radius:10px;cursor:pointer;font-size:14px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:32px;height:32px;border-radius:9px;border:1px solid #6b532f;background:#2b2114;color:#f2b544;font-size:17px;cursor:pointer}
+.sizes{display:flex;gap:6px;margin-top:8px}
+.sizes button{padding:5px 11px;border-radius:8px;border:1px solid #6b532f;background:#2b2114;color:#e8dcc4;cursor:pointer;font-size:12px}
+.sizes button.on{background:#f2b544;color:#1c1206;font-weight:700}
+.right{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;min-width:92px}
+#cartbar{position:fixed;left:12px;right:12px;bottom:14px;max-width:640px;margin:0 auto;background:#f2b544;color:#1c1206;border-radius:16px;padding:15px 18px;display:none;justify-content:space-between;align-items:center;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;z-index:10}
+.sheetbox{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:#211a12;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow:auto}
+.line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #3a2d1b;font-size:15px}
+.total{font-weight:800;color:#f2b544;font-size:17px}
+textarea,select{width:100%;margin-top:12px;padding:12px;border-radius:12px;border:1px solid #4a3a24;background:#171208;color:#f5ead9;font-size:15px}
+.orderbtn{width:100%;margin-top:14px;background:#25d366;color:#062b16;border:0;padding:15px;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer}
+.closebtn{width:100%;margin-top:8px;background:none;border:0;color:#b7a586;padding:8px;cursor:pointer}
+footer{text-align:center;color:#8a7a5c;font-size:13px;padding:26px 14px}
+footer a{color:#f2b544;text-decoration:none}
+</style></head><body>
+<header><h1>🍕 Pizza King</h1><div class="tag">Fresh pizza, loaded burgers, chilled shakes aur kadak chai — har craving ke liye.</div>
+<div class="meta">🕚 11:00 AM – 11:00 PM &nbsp;•&nbsp; 📞 <a href="tel:+917046499021" style="color:#f2b544">70464 99021</a></div>
+<div id="tbadge"></div></header>
+<div class="wrap">
+<div class="controls"><input type="search" id="q" placeholder="🔍 Item search karo...">
+<div class="chips" id="chips"></div></div>
+<div id="menu"></div>
+</div>
+<footer>Pizza King • Order ke liye WhatsApp: <a href="https://wa.me/917046499021">70464 99021</a></footer>
+<div id="cartbar" onclick="openSheet()"><span id="cartinfo"></span><span>Order karo →</span></div>
+<div id="sheet"><div class="sheetbox">
+<h2 style="margin-top:0">Tumhara Order</h2><div id="lines"></div>
+<select id="tablesel"></select>
+<textarea id="note" rows="2" placeholder="Note (optional) — kam spicy, extra cheese..."></textarea>
+<button class="orderbtn" onclick="sendOrder()">WhatsApp par Order bhejo</button>
+<button class="closebtn" onclick="closeSheet()">Band karo</button>
+</div></div>
+<script>
+const WA="917046499021";
+const MENU=[
+["Chai & Coffee","Masala Chai","Kadak adrak-elaichi wali",1,[["S",30],["M",40],["L",50]]],
+["Chai & Coffee","Gur Wali Chai","Desi gud ke saath",1,[["S",40],["M",60],["L",80]]],
+["Chai & Coffee","Cold Coffee","Chilled, creamy, upar chocolate drizzle",1,99],
+["Chai & Coffee","Hot Coffee","Fresh brewed, frothy top",1,60],
+["Pizza","Margherita Pizza","Cheese, tomato sauce, basil",1,[["S",99],["M",169],["L",249]]],
+["Pizza","Paneer Tikka Pizza","Paneer tikka, onion, capsicum, mint drizzle",1,[["S",149],["M",229],["L",319]]],
+["Pizza","Veggie Loaded Pizza","Corn, mushroom, capsicum, onion, olives",1,[["S",139],["M",219],["L",299]]],
+["Pizza","Chicken Tikka Pizza","Grilled chicken tikka, onion, jalapeno",0,[["S",169],["M",259],["L",349]]],
+["Burgers","Aloo Tikki Burger","Crispy tikki, mint mayo, onion",1,59],
+["Burgers","Paneer Crunch Burger","Crunchy paneer patty, chipotle sauce",1,99],
+["Burgers","Cheese Blast Burger","Double cheese, loaded sauce",1,119],
+["Burgers","Chicken Zinger Burger","Crispy fried chicken, spicy mayo",0,129],
+["Wraps & Rolls","Paneer Tikka Wrap","Smoky paneer, mint chutney, laccha onion",1,110],
+["Wraps & Rolls","Veg Kathi Roll","Masala sabzi, tangy sauce",1,80],
+["Wraps & Rolls","Chicken Shawarma Roll","Garlic sauce, pickled onion",0,140],
+["Shakes","Oreo Shake","Cookies & cream, ice cream ke saath",1,120],
+["Shakes","KitKat Shake","Chocolate wafer blend",1,120],
+["Shakes","Mango Shake","Seasonal mango, thick & creamy",1,110],
+["Shakes","Strawberry Shake","Fresh strawberry flavour",1,110],
+["Maggi & Snacks","Masala Maggi","Punjabi tadka style",1,60],
+["Maggi & Snacks","Cheese Maggi","Loaded cheese pull",1,90],
+["Maggi & Snacks","Bun Maska","Buttered bun, chai ke saath best",1,40],
+["Maggi & Snacks","Veg Momos (8 pc)","Steamed, spicy chutney ke saath",1,80],
+["Maggi & Snacks","Chicken Momos (8 pc)","Juicy chicken filling",0,110],
+["Pasta","White Sauce Pasta","Creamy alfredo, exotic veggies",1,140],
+["Pasta","Red Sauce Pasta","Tangy tomato basil",1,120],
+["Pasta","Mix Sauce Pasta","Pink sauce, cheese topping",1,160],
+["Fries & Garlic Bread","Peri Peri Fries","Spicy peri peri dust",1,110],
+["Fries & Garlic Bread","Cheesy Fries","Cheese sauce loaded",1,150],
+["Fries & Garlic Bread","Paneer Stuffed Garlic Bread","Garlic butter, paneer filling",1,140]];
+let cart={},selSize={},filter="All",vegOnly=false;
+const params=new URLSearchParams(location.search);
+let table=parseInt(params.get("table"))||0; if(table<1||table>5)table=0;
+if(table)document.getElementById("tbadge").innerHTML='<span class="tablebadge">Table '+table+'</span>';
+const cats=["All",...new Set(MENU.map(m=>m[0]))];
+function priceOf(i){const p=MENU[i][4];return Array.isArray(p)?p[selSize[i]||1][1]:p}
+function keyOf(i){const p=MENU[i][4];return Array.isArray(p)?i+"_"+p[selSize[i]||1][0]:i+""}
+function renderChips(){document.getElementById("chips").innerHTML=
+ cats.map(c=>'<button class="chip '+(filter===c?"on":"")+'" onclick="filter=\''+c+'\';render()">'+c+'</button>').join("")+
+ '<button class="chip '+(vegOnly?"on":"")+'" onclick="vegOnly=!vegOnly;render()">🟢 Veg Only</button>'}
+function render(){renderChips();const q=document.getElementById("q").value.toLowerCase();let html="",lastCat="";
+ MENU.forEach((m,i)=>{if(filter!=="All"&&m[0]!==filter)return;if(vegOnly&&!m[3])return;
+  if(q&&!(m[1]+" "+m[2]).toLowerCase().includes(q))return;
+  if(m[0]!==lastCat){html+="<h2>"+m[0]+"</h2>";lastCat=m[0]}
+  const k=keyOf(i),qty=cart[k]?cart[k].qty:0;
+  html+='<div class="card"><div><div class="name"><span class="dot '+(m[3]?"veg":"nonveg")+'"></span>'+m[1]+'</div><div class="desc">'+m[2]+'</div>';
+  if(Array.isArray(m[4])){html+='<div class="sizes">'+m[4].map((s,j)=>'<button class="'+((selSize[i]||1)===j?"on":"")+'" onclick="selSize['+i+']='+j+';render()">'+s[0]+" ₹"+s[1]+"</button>").join("")+"</div>"}
+  html+='<div class="price">₹'+priceOf(i)+'</div></div><div class="right">';
+  html+=qty?'<div class="qty"><button onclick="chg('+i+',-1)">−</button><b>'+qty+'</b><button onclick="chg('+i+',1)">+</button></div>'
+           :'<button class="add" onclick="chg('+i+',1)">ADD +</button>';
+  html+="</div></div>"});
+ document.getElementById("menu").innerHTML=html||'<p style="color:#b7a586;padding:20px 0">Kuch nahi mila.</p>';cartBar()}
+function chg(i,d){const k=keyOf(i),m=MENU[i];
+ const label=m[1]+(Array.isArray(m[4])?" ("+m[4][selSize[i]||1][0]+")":"");
+ if(!cart[k])cart[k]={label,price:priceOf(i),qty:0};
+ cart[k].qty+=d;if(cart[k].qty<=0)delete cart[k];render()}
+function totals(){let n=0,t=0;Object.values(cart).forEach(c=>{n+=c.qty;t+=c.qty*c.price});return[n,t]}
+function cartBar(){const[n,t]=totals(),bar=document.getElementById("cartbar");
+ bar.style.display=n?"flex":"none";
+ document.getElementById("cartinfo").textContent=n+" item • ₹"+t+(table?" • Table "+table:"")}
+function openSheet(){const[n,t]=totals();if(!n)return;
+ document.getElementById("lines").innerHTML=Object.values(cart).map(c=>
+  '<div class="line"><span>'+c.label+" × "+c.qty+'</span><span>₹'+(c.price*c.qty)+"</span></div>").join("")+
+  '<div class="line total"><span>Total</span><span>₹'+t+"</span></div>";
+ const sel=document.getElementById("tablesel");
+ sel.innerHTML='<option value="0">Takeaway / Home Delivery</option>'+[1,2,3,4,5].map(x=>'<option value="'+x+'"'+(x===table?" selected":"")+">Table "+x+"</option>").join("");
+ document.getElementById("sheet").style.display="block"}
+function closeSheet(){document.getElementById("sheet").style.display="none"}
+function sendOrder(){const[n,t]=totals();const tb=document.getElementById("tablesel").value;
+ const note=document.getElementById("note").value.trim();
+ let msg="🍕 *Pizza King — New Order*\n"+(tb!=="0"?"🪑 Table "+tb:"🛍️ Takeaway / Delivery")+"\n\n"+
+  Object.values(cart).map(c=>"• "+c.label+" × "+c.qty+" = ₹"+(c.price*c.qty)).join("\n")+
+  "\n\n*Total: ₹"+t+"*"+(note?"\n📝 Note: "+note:"");
+ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank")}
+document.getElementById("q").addEventListener("input",render);render();
+</script></body></html>
