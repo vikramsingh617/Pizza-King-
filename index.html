@@ -60,40 +60,11 @@ footer a{color:#f2b544;text-decoration:none}
 </div></div>
 <script>
 const WA="917046499021";
-const MENU=[
-["Chai & Coffee","Masala Chai","Kadak adrak-elaichi wali",1,[["S",30],["M",40],["L",50]]],
-["Chai & Coffee","Gur Wali Chai","Desi gud ke saath",1,[["S",40],["M",60],["L",80]]],
-["Chai & Coffee","Cold Coffee","Chilled, creamy, upar chocolate drizzle",1,99],
-["Chai & Coffee","Hot Coffee","Fresh brewed, frothy top",1,60],
-["Pizza","Margherita Pizza","Cheese, tomato sauce, basil",1,[["S",99],["M",169],["L",249]]],
-["Pizza","Paneer Tikka Pizza","Paneer tikka, onion, capsicum, mint drizzle",1,[["S",149],["M",229],["L",319]]],
-["Pizza","Veggie Loaded Pizza","Corn, mushroom, capsicum, onion, olives",1,[["S",139],["M",219],["L",299]]],
-["Pizza","Chicken Tikka Pizza","Grilled chicken tikka, onion, jalapeno",0,[["S",169],["M",259],["L",349]]],
-["Burgers","Aloo Tikki Burger","Crispy tikki, mint mayo, onion",1,59],
-["Burgers","Paneer Crunch Burger","Crunchy paneer patty, chipotle sauce",1,99],
-["Burgers","Cheese Blast Burger","Double cheese, loaded sauce",1,119],
-["Burgers","Chicken Zinger Burger","Crispy fried chicken, spicy mayo",0,129],
-["Wraps & Rolls","Paneer Tikka Wrap","Smoky paneer, mint chutney, laccha onion",1,110],
-["Wraps & Rolls","Veg Kathi Roll","Masala sabzi, tangy sauce",1,80],
-["Wraps & Rolls","Chicken Shawarma Roll","Garlic sauce, pickled onion",0,140],
-["Shakes","Oreo Shake","Cookies & cream, ice cream ke saath",1,120],
-["Shakes","KitKat Shake","Chocolate wafer blend",1,120],
-["Shakes","Mango Shake","Seasonal mango, thick & creamy",1,110],
-["Shakes","Strawberry Shake","Fresh strawberry flavour",1,110],
-["Maggi & Snacks","Masala Maggi","Punjabi tadka style",1,60],
-["Maggi & Snacks","Cheese Maggi","Loaded cheese pull",1,90],
-["Maggi & Snacks","Bun Maska","Buttered bun, chai ke saath best",1,40],
-["Maggi & Snacks","Veg Momos (8 pc)","Steamed, spicy chutney ke saath",1,80],
-["Maggi & Snacks","Chicken Momos (8 pc)","Juicy chicken filling",0,110],
-["Pasta","White Sauce Pasta","Creamy alfredo, exotic veggies",1,140],
-["Pasta","Red Sauce Pasta","Tangy tomato basil",1,120],
-["Pasta","Mix Sauce Pasta","Pink sauce, cheese topping",1,160],
-["Fries & Garlic Bread","Peri Peri Fries","Spicy peri peri dust",1,110],
-["Fries & Garlic Bread","Cheesy Fries","Cheese sauce loaded",1,150],
-["Fries & Garlic Bread","Paneer Stuffed Garlic Bread","Garlic butter, paneer filling",1,140]];
+const TABLES=5;
+const MENU=[["Chai & Coffee", "Masala Chai", "Kadak adrak-elaichi wali", 1, [["S", 40], ["M", 50], ["L", 60]]], ["Chai & Coffee", "Gur Wali Chai", "Desi gud ke saath", 1, [["S", 40], ["M", 60], ["L", 80]]], ["Chai & Coffee", "Cold Coffee", "Chilled, creamy, upar chocolate drizzle", 1, 99], ["Chai & Coffee", "Hot Coffee", "Fresh brewed, frothy top", 1, 60], ["Pizza", "Margherita Pizza", "Cheese, tomato sauce, basil", 1, [["S", 99], ["M", 169], ["L", 249]]], ["Pizza", "Paneer Tikka Pizza", "Paneer tikka, onion, capsicum, mint drizzle", 1, [["S", 149], ["M", 229], ["L", 319]]], ["Pizza", "Veggie Loaded Pizza", "Corn, mushroom, capsicum, onion, olives", 1, [["S", 139], ["M", 219], ["L", 299]]], ["Pizza", "Chicken Tikka Pizza", "Grilled chicken tikka, onion, jalapeno", 0, [["S", 169], ["M", 259], ["L", 349]]], ["Burgers", "Aloo Tikki Burger", "Crispy tikki, mint mayo, onion", 1, 59], ["Burgers", "Paneer Crunch Burger", "Crunchy paneer patty, chipotle sauce", 1, 99], ["Burgers", "Cheese Blast Burger", "Double cheese, loaded sauce", 1, 119], ["Burgers", "Chicken Zinger Burger", "Crispy fried chicken, spicy mayo", 0, 129], ["Wraps & Rolls", "Paneer Tikka Wrap", "Smoky paneer, mint chutney, laccha onion", 1, 110], ["Wraps & Rolls", "Veg Kathi Roll", "Masala sabzi, tangy sauce", 1, 80], ["Wraps & Rolls", "Chicken Shawarma Roll", "Garlic sauce, pickled onion", 0, 140], ["Shakes", "Oreo Shake", "Cookies & cream, ice cream ke saath", 1, 120], ["Shakes", "KitKat Shake", "Chocolate wafer blend", 1, 120], ["Shakes", "Mango Shake", "Seasonal mango, thick & creamy", 1, 110], ["Shakes", "Strawberry Shake", "Fresh strawberry flavour", 1, 110], ["Maggi & Snacks", "Masala Maggi", "Punjabi tadka style", 1, 60], ["Maggi & Snacks", "Cheese Maggi", "Loaded cheese pull", 1, 90], ["Maggi & Snacks", "Bun Maska", "Buttered bun, chai ke saath best", 1, 40], ["Maggi & Snacks", "Veg Momos (8 pc)", "Steamed, spicy chutney ke saath", 1, 80], ["Maggi & Snacks", "Chicken Momos (8 pc)", "Juicy chicken filling", 0, 110], ["Pasta", "White Sauce Pasta", "Creamy alfredo, exotic veggies", 1, 140], ["Pasta", "Red Sauce Pasta", "Tangy tomato basil", 1, 120], ["Pasta", "Mix Sauce Pasta", "Pink sauce, cheese topping", 1, 160], ["Fries & Garlic Bread", "Peri Peri Fries", "Spicy peri peri dust", 1, 110], ["Fries & Garlic Bread", "Cheesy Fries", "Cheese sauce loaded", 1, 150], ["Fries & Garlic Bread", "Paneer Stuffed Garlic Bread", "Garlic butter, paneer filling", 1, 140]];
 let cart={},selSize={},filter="All",vegOnly=false;
 const params=new URLSearchParams(location.search);
-let table=parseInt(params.get("table"))||0; if(table<1||table>5)table=0;
+let table=parseInt(params.get("table"))||0; if(table<1||table>TABLES)table=0;
 if(table)document.getElementById("tbadge").innerHTML='<span class="tablebadge">Table '+table+'</span>';
 const cats=["All",...new Set(MENU.map(m=>m[0]))];
 function priceOf(i){const p=MENU[i][4];return Array.isArray(p)?p[selSize[i]||1][1]:p}
@@ -126,7 +97,7 @@ function openSheet(){const[n,t]=totals();if(!n)return;
   '<div class="line"><span>'+c.label+" × "+c.qty+'</span><span>₹'+(c.price*c.qty)+"</span></div>").join("")+
   '<div class="line total"><span>Total</span><span>₹'+t+"</span></div>";
  const sel=document.getElementById("tablesel");
- sel.innerHTML='<option value="0">Takeaway / Home Delivery</option>'+[1,2,3,4,5].map(x=>'<option value="'+x+'"'+(x===table?" selected":"")+">Table "+x+"</option>").join("");
+ sel.innerHTML='<option value="0">Takeaway / Home Delivery</option>'+Array.from({length:TABLES},(_,i)=>i+1).map(x=>'<option value="'+x+'"'+(x===table?" selected":"")+">Table "+x+"</option>").join("");
  document.getElementById("sheet").style.display="block"}
 function closeSheet(){document.getElementById("sheet").style.display="none"}
 function sendOrder(){const[n,t]=totals();const tb=document.getElementById("tablesel").value;
